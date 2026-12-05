@@ -247,7 +247,7 @@ of them these. Class (a) for the tooling — but only if the content it builds i
 Architecture and specification documents: `CONTENT_MODEL.md`, `DATABASE.md`,
 `MIGRATION_MAP.md`, `architecture.md`, `lesson-format-spec.md`,
 `lesson-stage-taxonomy.md`, `schema-decision-brief.md`, `data-sources.md`, `i18n.md`,
-`known-limitations.md`, `a0-a1-unit-crosswalk.md`, `lesson-spec-a0-a1-general.md`,
+`known-limitations.md`, `a1-unit-crosswalk.md`, `lesson-spec-a1-general.md`,
 `roadmap-dedup-report.md`, `level-coverage-report.md`, `live-class-audit.md`,
 `supabase-live-class.md`, `teacher-catalog-guide.md`, plus
 `curriculum-enrichment-log.md` (175 KB) and `roadmap-lesson-resolution.json` (247 KB).
@@ -258,7 +258,7 @@ These describe `COSYplatform` itself ("COSYplatform Internationalisation",
 as COSYplatform PR #49.
 
 Two filenames collide with existing `COSYmanuals/docs/` files
-(`a0-a1-unit-crosswalk.md`, `lesson-spec-a0-a1-general.md`). They are genuinely
+(`a1-unit-crosswalk.md`, `lesson-spec-a1-general.md`). They are genuinely
 different documents of the same name, so there is no conflict — but note that a
 later name-based dedup would wrongly merge them.
 
@@ -340,7 +340,7 @@ Class (a) for the scene and language sets; the rest needs eyeballing per file.
 ### 2.4 `blog/` — 148 unique · **MOVE (no owner today)**
 
 A complete blog: 30+ published posts, translated variants
-(`top-100-a0-a1-{breton,tatar,georgian,...}.html`), `posts.json`, `guides.json`,
+(`top-100-a1-{breton,tatar,georgian,...}.html`), `posts.json`, `guides.json`,
 `audio-scripts/`, a design system, and its own CSS.
 
 Overlap with the other repositories is negligible: 3 of 151 files appear in
@@ -399,7 +399,7 @@ reconcile the drift first; `print-grammar.html` exists only here.
 
 | Path | Unique | Class | Note |
 |---|---|---|---|
-| `data/` | 37 | (a) | `a0_a1_benchmark.json`, `a2_benchmark.json`, `courses/*.json`, per-language index files |
+| `data/` | 37 | (a) | `a1_benchmark.json`, `a2_benchmark.json`, `courses/*.json`, per-language index files |
 | `scripts/` | 46 | (b) | Build scripts for the old site; superseded |
 | `tests/` | 23 | (c) | Tests for retired routes |
 | `css/` | 15 | (b) | `base.css`, `layout.css` copies already recorded as duplicated |

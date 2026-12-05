@@ -458,7 +458,7 @@ one and checking whether its subject already has an owner.
 | `PRACTICE_UX_UI_DESIGN.md` | COSYpractice |
 | `B1_PLUS_CURRICULUM_POLICY_AND_READINESS.md` | COSYmanuals |
 | `COSYMANUALS_PRACTICE_BUTTONS_SPECIFICATION.md` | COSYmanuals (already present and repaired — see below) |
-| `SCENE_MATCH_A0_A1_OPEN_WORLD_AND_IMAGE_PROMPTS.md` | COSYgames (owns `scene-match/`) |
+| `SCENE_MATCH_A1_OPEN_WORLD_AND_IMAGE_PROMPTS.md` | COSYgames (owns `scene-match/`) |
 
 **The rescue was partly lossy, and the loss was larger than first recorded.** A full
 re-audit of all 24 files in `COSYmanuals/docs/from-cosylanguages/` was run against the
@@ -639,7 +639,7 @@ scenes use inline `svgBackground`.
 `COSYlanguagesss/blog` (43 posts). `COSYmagazine` is its successor and already holds the
 same publishing pipeline (`build-blog.js`, `generate-blog-art.js`,
 `validate-blog-schema.js`), so 27 of the 43 slugs were already published. The remaining
-16 were adopted: 13 `top-100-a0-a1` vocabulary master lists, `welcome-to-cosy-blog`, and
+16 were adopted: 13 `top-100-a1` vocabulary master lists, `welcome-to-cosy-blog`, and
 `building-cosy-master-curriculum` (marked `draft` in the source, so the build holds it
 back). Verified: the schema validator passes, the full build succeeds (97 → 112
 published posts, 100 → 115 sitemap URLs, zero URLs dropped), and the only test change is
