@@ -125,7 +125,7 @@ A single canonical Universal Learning Object (ULO) is edited once in COSYstudio.
 Every Universal Learning Object (ULO) conforms to the standardized TypeScript metadata contract:
 
 ```typescript
-export type CEFRLevel = 'A0' | 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+export type CEFRLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
 export type LanguageCode = 'en' | 'fr' | 'it' | 'ru' | 'el' | 'es' | 'de' | 'pt' | 'hy' | 'ka' | 'ba' | 'br' | 'cv' | 'tt';
 
@@ -344,7 +344,7 @@ erDiagram
         string cid PK "Primary Key (cid_*)"
         string subtype "LESSON|EXERCISE|DIALOGUE|VOCABULARY_SET|QUEST|etc."
         string target_language "ISO 639-1 code"
-        string cefr_level "A0|A1|A2|B1|B2|C1|C2"
+        string cefr_level "A1|A2|B1|B2|C1|C2"
         string theme "Primary Taxonomy Key"
         string sub_theme "Optional Sub-theme Key"
         int estimated_duration_sec "Seconds"
@@ -423,7 +423,7 @@ Below is the definitive boundary analysis for all 11 repositories in the `cosyla
 
 ### 10.2 COSYdata (`cosylanguages/COSYdata`)
 * **Responsibility**: Canonical machine-readable data repository and vocabulary hub serving dictionary datasets (`vocabulary/<lang>/`) and taxonomy schemas (`schemas/themes.json`) across 14 ISO languages.
-* **Data Owned**: Standardized Vocabulary JSON Entries (`A0`–`C2`), IPA Transcriptions, Dialect Variants, `schemas/themes.json`, Index Artifacts (`index.json`, `flat-index.json`).
+* **Data Owned**: Standardized Vocabulary JSON Entries (`A1`–`C2`), IPA Transcriptions, Dialect Variants, `schemas/themes.json`, Index Artifacts (`index.json`, `flat-index.json`).
 * **Data It Must NEVER Own**: Student SRS Intervals, User Credentials, Quiz Performance Scores.
 * **Exposed APIs**: Static CDN REST Endpoints (`vocabulary/<lang>/<level>/<theme>.json`), `vocab-resolver.js`, `cosy-word-popup.js`.
 * **Consumed APIs from COSYstudio**: Ingests published vocabulary ULOs, IPA definitions, and taxonomy trees from `content.published` event stream.

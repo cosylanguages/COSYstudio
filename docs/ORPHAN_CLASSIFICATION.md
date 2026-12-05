@@ -161,7 +161,7 @@ The remaining **153 lessons are authored, not derived** — they carry no
 | Directory | Files | What it is |
 |---|---|---|
 | `french-pronunciation/` | 59 | Authored pronunciation course |
-| `general-english-a0/` | 32 | Authored A0 course |
+| `general-english-a1/` | 32 | Authored entry (A1) course |
 | `english-pronunciation/` | 30 | Authored pronunciation course |
 | `russian-pronunciation/` | 16 | Authored pronunciation course |
 | `general-english-a1/` | 8 | Authored A1 lessons |
