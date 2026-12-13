@@ -16,7 +16,7 @@
     "ajv-formats": "^3.0.1"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.12",
     "jsdom": "^31.0.1",
     "typescript": "^5.4.0"
   },
