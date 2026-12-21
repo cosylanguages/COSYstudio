@@ -119,3 +119,7 @@ For complete detailed specifications, diagrams, matrices, shared schemas, and mi
 3. **Context-Aware AI Creator**: 21 actions aware of the entire 11-repository Knowledge Graph.
 4. **Zero XML & 100% JSON Engine**: Fast, clean, type-safe block serialization.
 5. **Folderless Database-First**: Dynamic metadata filtering replaces nested folder hierarchies.
+
+## License
+
+Copyright (c) 2026 COSY Languages. All rights reserved. This repository is public so that it can be read and used online; it is not open source. See `LICENSE`.
