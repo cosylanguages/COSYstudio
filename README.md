@@ -49,7 +49,7 @@ Each ULO carries **6 Fundamental Dimensions**:
 COSYstudio features a native **Integrated AI Assistant** with real-time context awareness across all 11 ecosystem repositories:
 
 - **21 Native AI Actions**: Generate lesson, Improve lesson, Simplify, Increase CEFR, Translate, Generate vocabulary, Generate examples, Generate IPA, Generate pronunciation, Generate quiz, Generate discussion, Generate homework, Generate article, Generate worksheet, Generate listening, Generate TTS, Generate images, Generate dialogue, Generate roleplay, Generate cultural notes, Generate metadata.
-- **Cross-Repository Context Engine**: Queries `COSYdata` lexicon, `COSYmanuals` curriculums, `COSYpractice` telemetry, `COSYworld` RPG quests, `COSYmagazine` articles, and `COSYtools` conjugators.
+- **Cross-Repository Context Engine**: Queries `COSYdictionary` lexicon, `COSYmanuals` curriculums, `COSYpractice` telemetry, `COSYworld` RPG quests, `COSYmagazine` articles, and `COSYtools` conjugators.
 - **Human-in-the-Loop Review**: Authors review, edit, and approve candidate RLOs before edge CDN publishing and auto-linking.
 
 ## Visual Lesson Builder & Block-Based Engine
@@ -67,7 +67,7 @@ COSYstudio includes a Notion-style drag-and-drop Visual Lesson Builder that oper
 | Repository | Domain Responsibility | Data Owned | Consumes From COSYstudio |
 | :--- | :--- | :--- | :--- |
 | **COSYstudio** | Central Content Operating System (CMS, Localization, Asset Pipelines) | Universal Learning Objects, Media Manifests, Localization Keys, Taxonomy | Core Provider |
-| **COSYdata** | Canonical Machine-Readable Data & Vocabulary Hub | Vocabulary JSON datasets, IPA transcriptions, `themes.json` taxonomy | `content.published` event stream, updated ULO schemas |
+| **COSYdictionary** | Canonical Machine-Readable Data & Vocabulary Hub | Vocabulary JSON datasets, IPA transcriptions, `themes.json` taxonomy | `content.published` event stream, updated ULO schemas |
 | **COSYplatform** | Virtual Classroom, Student/Teacher Hub & Authentication | User Auth Credentials, Classroom session state, Paid course rights | Structured lesson templates & ULOs by `cid` |
 | **COSYlanguages** | Main Free Public Front Door & Language Hub Portal | Portal UI state, `config.js` registry, Placement quiz state | Course catalog metadata & localized UI descriptors |
 | **COSYpractice** | Free Interactive Practice Engine (SRS, Drills, Wheel) | Browser local storage SRS state, Practice scores, Session metrics | Vocabulary ULOs, Grammar exercise blocks, CCQ prompts |

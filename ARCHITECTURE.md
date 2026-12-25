@@ -218,7 +218,7 @@ COSYstudio features a native **Integrated AI Assistant** that acts as an intelli
 ### 4.1 Deep Cross-Repository Context Understanding
 
 The AI Assistant maintains real-time context awareness of the entire 11-repository Knowledge Graph:
-* **`COSYdata`**: Reads master vocabulary definitions, IPA transcriptions with regional variants, and taxonomy schemas.
+* **`COSYdictionary`**: Reads master vocabulary definitions, IPA transcriptions with regional variants, and taxonomy schemas.
 * **`COSYmanuals`**: Understands CEFR level curriculum roadmaps, CCQ check requirements, and printable booklet layouts.
 * **`COSYpractice`**: Analyzes student exercise failure rates and weak-spot telemetry.
 * **`COSYworld`**: Understands COSY Town RPG quest constraints, character profiles (James York, Ella Bronx, Anna), and district coordinates.
@@ -258,7 +258,7 @@ The diagram below illustrates how `COSYstudio` acts as the central Content Opera
           (Fetch Content Nodes)            (Fetch Media Assets)            (Event Stream Sub)
                     |                               |                               |
         +-----------v-----------+       +-----------v-----------+       +-----------v-----------+
-        |     COSYlanguages     |       |     COSYpractice      |       |       COSYdata        |
+        |     COSYlanguages     |       |     COSYpractice      |       |       COSYdictionary        |
         |  (Main Learning App)  |       |  (Interactive Drills) |       | (Analytics / Telemetry|
         | Owns: SRS State,      |       | Owns: Practice Runs,  |       | Owns: Telemetry Logs, |
         | Course Progress       |       | User Voice Recordings |       | Data Lake, ML Models  |
@@ -421,7 +421,7 @@ Below is the definitive boundary analysis for all 11 repositories in the `cosyla
 * **Exposed APIs**: `Content Query API` (GraphQL/gRPC/REST), `Content Authoring API`, `Search & Taxonomy Index API`, `Content Event Stream` (Kafka/NATS).
 * **Consumed APIs from COSYstudio**: N/A (Core Provider).
 
-### 10.2 COSYdata (`cosylanguages/COSYdata`)
+### 10.2 COSYdictionary (`cosylanguages/COSYdictionary`)
 * **Responsibility**: Canonical machine-readable data repository and vocabulary hub serving dictionary datasets (`vocabulary/<lang>/`) and taxonomy schemas (`schemas/themes.json`) across 14 ISO languages.
 * **Data Owned**: Standardized Vocabulary JSON Entries (`A1`–`C2`), IPA Transcriptions, Dialect Variants, `schemas/themes.json`, Index Artifacts (`index.json`, `flat-index.json`).
 * **Data It Must NEVER Own**: Student SRS Intervals, User Credentials, Quiz Performance Scores.
@@ -518,7 +518,7 @@ To guarantee type safety, consistent content referencing, and schema validation 
 Migrating existing applications across all 11 repositories to the strict COSYstudio ULO COS architecture follows a 5-phase zero-downtime plan.
 
 1. **Phase 1: Foundation Setup & Package Publishing (`@cosy/*`)**: Deploy edge CDN, NATS event bus, and shared packages.
-2. **Phase 2: Extraction & Deduplication into COSYstudio SSOT**: Extract raw content tables from consumer repos (`COSYdata`, `COSYevents`, `COSYmanuals`, `COSYmagazine`) and deduplicate into canonical ULO graphs with `cid_*`.
+2. **Phase 2: Extraction & Deduplication into COSYstudio SSOT**: Extract raw content tables from consumer repos (`COSYdictionary`, `COSYevents`, `COSYmanuals`, `COSYmagazine`) and deduplicate into canonical ULO graphs with `cid_*`.
 3. **Phase 3: Dual-Read & Translation Shim Deployment**: Enable consumer services to fetch content via `cid` while maintaining legacy fallback.
 4. **Phase 4: Full Read-Switch & Consumer DB Content Purge**: Route 100% of content reads to COSYstudio Edge APIs and purge raw content tables from consumer DBs.
 5. **Phase 5: Automated CI/CD Guardrails**: Enforce linter rules preventing raw content/translation tables from being introduced into consumer apps.

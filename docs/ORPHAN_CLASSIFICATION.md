@@ -215,7 +215,7 @@ The canonical CEFR master: `CEFR_Universal_Master.md`, `CHANGELOG.md`, `README.m
 eight data files (`abilities`, `descriptors`, `functions`, `levels`, `meta`, `scales`,
 `themes`, `toolkit`), five schemas, and `docs/repo-comparison-2026-09-30.md`.
 
-`COSYdata` was the first guess, because it holds the ecosystem's taxonomy. The
+`COSYdictionary` was the first guess, because it holds the ecosystem's taxonomy. The
 directory's own README settles it against that guess:
 
 > **COSYplatform/cefr is the canonical source for the CEFR reference.** Other
@@ -228,7 +228,7 @@ is wired into the source repository's `validate` chain (`check:cefr`). Restored 
 COSYplatform PR #50, verified by `build-cefr-json.py --check` (data already current)
 and `validate-cefr.js` (all schemas and relational checks pass).
 
-The three name collisions with `COSYdata` (`levels.json` in `taxonomy/`, `themes.json`
+The three name collisions with `COSYdictionary` (`levels.json` in `taxonomy/`, `themes.json`
 in `schemas/` and `taxonomy/`, `descriptors.json` under `vocabulary/{lang}/b2/`) are
 between genuinely different files, so restoring to `COSYplatform` avoids the merge
 hazard entirely.
@@ -302,8 +302,8 @@ since — chiefly the vocabulary import).
 
 ### 2.1 `vocabulary/` — 669 unique · **DONE**
 
-Resolved. 5,532 entries imported into `COSYdata`, flagged `needs_review`
-(plan §8.4, COSYdata PR #231). No further action; listed for completeness.
+Resolved. 5,532 entries imported into `COSYdictionary`, flagged `needs_review`
+(plan §8.4, COSYdictionary PR #231). No further action; listed for completeness.
 
 ### 2.2 `project/` — 342 unique · **SPLIT: 13 move, 32 decide, ~290 junk**
 
@@ -324,7 +324,7 @@ Four subdirectories:
 Site imagery. Two groups:
 
 - **Language-specific assets** (`images/{ba,br,de,es,pt,ru}/a1/*.png`, e.g. `to_be.png`)
-  — vocabulary illustrations. `COSYdata` or the owning language page should take these.
+  — vocabulary illustrations. `COSYdictionary` or the owning language page should take these.
 - **Scene images** (`images/scenes/`, 13 files) — scene-match art: six named
   backgrounds stored without a file extension (`Cafe`, `City Street (outdoor hub)`,
   `Clothing Boutique`, `Living Room (Home Hub)`, `Park & Nature`,
