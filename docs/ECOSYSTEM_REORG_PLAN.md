@@ -7,7 +7,7 @@ Last updated: 2026-11-17 (Phase 1 rescues merged; two plan corrections, sections
 
 Nine changes outside this document have been made, all scoped to Phase 1:
 
-- The `COSYlanguagesss` vocabulary import into `COSYdata` is done (section 8.4).
+- The `COSYlanguagesss` vocabulary import into `COSYdictionary` is done (section 8.4).
 - The files damaged by the lossy rescue in `COSYmanuals` have been repaired (section 8.3).
 - The orphan classification is written (`docs/ORPHAN_CLASSIFICATION.md`).
 - The canonical `curriculums/` tree is restored to `COSYplatform` (section 8.5).
@@ -101,7 +101,7 @@ answer is simply "the founder", and this decision is already made.
 | Repository | Size | Files | Pages | Last push | Notes |
 |---|---|---|---|---|---|
 | COSYstudio | 364K | 16 | yes | 2026-10-29 | Spec only: no UI, no CI |
-| COSYdata | 68M | 2432 | yes | 2026-11-17 | Canonical datasets |
+| COSYdictionary | 68M | 2432 | yes | 2026-11-17 | Canonical datasets |
 | COSYevents | 62M | 1148 | yes | 2026-11-16 | Events Studio |
 | COSYgames | 19M | 411 | yes | 2026-11-12 | 20 games + CMS editor |
 | COSYlanguages | 5.5M | 172 | yes | 2026-11-16 | Gateway (source of truth) |
@@ -125,7 +125,7 @@ Six real authoring studios exist, in five different shapes, with no shared contr
 | Studio Results | COSYplatform | `studio-results.html` | inline + Supabase RPC | ~86 | teacher | Read-only analytics |
 | Manuals Studio | COSYmanuals | `shared/studio/studio.html` | `manual-studio.js`, `manual-core.js`, `manual-studio.css` | ~640 | local only | Publishes nothing; exports files |
 | Magazine Studio | COSYmagazine | `editor.html` | `js/editor.js`, `editor-blocks.js`, `issue-studio.js`, `cms-auth.js` | ~470 + editor | founder/admin/owner | Build to static pages, in-browser PDF upload |
-| Print Studio | COSYlanguages **and** COSYlanguagesss | `print-studio/` | `print-cards.html`, `print-zine.html`, `print-box.html`, `print-boardgame.html`, `print-grammar.html` (sss only) | ~1,715 / ~2,151 | none (static) | Browser print, pulls live COSYdata |
+| Print Studio | COSYlanguages **and** COSYlanguagesss | `print-studio/` | `print-cards.html`, `print-zine.html`, `print-box.html`, `print-boardgame.html`, `print-grammar.html` (sss only) | ~1,715 / ~2,151 | none (static) | Browser print, pulls live COSYdictionary |
 
 `COSYstudio` is the intended central home for these. Today it holds the ULO schema
 (`schemas/ulo.schema.json`, `schemas/blocks.schema.json`) and roughly 350 lines of
@@ -220,7 +220,7 @@ can live in `COSYstudio` either way.
 | Public shared assets | COSYlanguages | Design tokens, base CSS, shared components |
 | Gateway | COSYlanguages | Hub, placement quiz, course catalogue |
 | Products | practice, tools, games, events, magazine, manuals, world, platform | Their own content and engines |
-| Data | COSYdata | Canonical datasets |
+| Data | COSYdictionary | Canonical datasets |
 
 Every product keeps its own repository, its own Pages site, and its own URL. Each
 shared file gets exactly one home.
@@ -324,7 +324,7 @@ security divergence.
 
 Resolved:
 - **Vocabulary import** — done. 5,532 entries that existed only in `COSYlanguagesss` are
-  now in COSYdata, flagged `needs_review`. This cleared the blocker on deleting the
+  now in COSYdictionary, flagged `needs_review`. This cleared the blocker on deleting the
   legacy repository. Section 8.4.
 - `COSYlanguagesss` is the old `COSYlanguages`, and is planned for deletion.
 - `COSYplatform-source` is **not** simply the old `COSYplatform`. It is the live content
@@ -420,8 +420,8 @@ Unique content is concentrated in `vocabulary/` (690), `images/` (424), `project
 
 Two of these need a decision rather than a move:
 
-- `vocabulary/` (690 files) overlaps `COSYdata/vocabulary/` (1,750 files), which
-  suggests COSYdata already owns this data and the legacy copy is an earlier state.
+- `vocabulary/` (690 files) overlaps `COSYdictionary/vocabulary/` (1,750 files), which
+  suggests COSYdictionary already owns this data and the legacy copy is an earlier state.
 - `project/docs/` (57 files) holds strategic documents, several of which were already
   rescued into `COSYmanuals/docs/from-cosylanguages/`. The rest are candidates for the
   same treatment.
@@ -438,7 +438,7 @@ one and checking whether its subject already has an owner.
 |---|---|---|
 | Already rescued | 7 | None — copies already exist in `COSYmanuals/docs/from-cosylanguages/` |
 | Unique, valuable | 13 | Re-home to the owning repository |
-| Audit reports | 32 | Archive under `COSYdata/reports/archive/`, or delete |
+| Audit reports | 32 | Archive under `COSYdictionary/reports/archive/`, or delete |
 | Superseded | 2 | Delete |
 | Mangled during rescue | 1 | **Repaired** — see below |
 
@@ -446,9 +446,9 @@ one and checking whether its subject already has an owner.
 
 | Document | Owning repository |
 |---|---|
-| `THEMES.md` | COSYdata (it already holds `theme-domain-regional-audit`) |
-| `SCHEMA.md` | COSYdata (word ID format) |
-| `UNIFIED_VOCABULARY_TAXONOMY_AND_SCENE_MATCH_MATRIX.md` | COSYdata |
+| `THEMES.md` | COSYdictionary (it already holds `theme-domain-regional-audit`) |
+| `SCHEMA.md` | COSYdictionary (word ID format) |
+| `UNIFIED_VOCABULARY_TAXONOMY_AND_SCENE_MATCH_MATRIX.md` | COSYdictionary |
 | `CONTENT_ARCHITECTURE.md` | COSYlanguages (current copy differs from the legacy one) |
 | `LANGUAGES.md` | COSYlanguages (language registry) |
 | `ROADMAP.md` | COSYlanguages (consolidated master roadmap) |
@@ -504,18 +504,18 @@ resolve), and `check_raw_dumps.py` passes.
 
 ### 8.4 The vocabulary risk — resolved
 
-`COSYlanguagesss/vocabulary/` was not redundant. `COSYdata` had already classified this
-content (`COSYdata/reports/LEGACY_CLASSIFICATION.md` and
+`COSYlanguagesss/vocabulary/` was not redundant. `COSYdictionary` had already classified this
+content (`COSYdictionary/reports/LEGACY_CLASSIFICATION.md` and
 `COSYLANGUAGES_ONLY_ENTRIES.csv`, 6,229 entries classified as `dictionary-word` or
-`phrase/idiom`), which showed COSYdata is the intended owner, but the import was never
-completed. `COSYdata/scripts/migrate-cosylanguages-levels.cjs` only merges CEFR level
+`phrase/idiom`), which showed COSYdictionary is the intended owner, but the import was never
+completed. `COSYdictionary/scripts/migrate-cosylanguages-levels.cjs` only merges CEFR level
 metadata for entries that already exist; it never adds missing ones.
 
-Sampling 300 of the 6,229 classified entries and searching `COSYdata/vocabulary/` gave
+Sampling 300 of the 6,229 classified entries and searching `COSYdictionary/vocabulary/` gave
 211 entries present only in the legacy repository, implying roughly 4,400 in total.
 
-**The import has now been done.** `COSYdata/scripts/import-cosylanguages-vocab.cjs`
-reads the legacy files, matches them against COSYdata by language, word and form, and
+**The import has now been done.** `COSYdictionary/scripts/import-cosylanguages-vocab.cjs`
+reads the legacy files, matches them against COSYdictionary by language, word and form, and
 writes the ones with no match. It reported 5,532 missing entries across 14 languages
 and 171 files.
 
@@ -529,7 +529,7 @@ and `gender` is emitted only on nouns.
 
 Verified: `npm run validate` passes with 0 schema errors and 0 added warnings,
 `npm run build` succeeds and is idempotent, and re-running the importer reports 0
-missing. Merged as COSYdata PR #231.
+missing. Merged as COSYdictionary PR #231.
 
 This clears the item that blocked deleting `COSYlanguagesss`.
 
